@@ -22,7 +22,7 @@ $cmd list vhosts
 # MQTT USER READ/WRITE PERMISSIONS
 $cmd declare permission \
     vhost="${MQTT_VHOST}" \
-    user=${MQTT_RW_USER} \
+    user="${MQTT_RW_USER}" \
     configure="mqtt-subscription-*" \
     write="${MQTT_EXCHANGE_REGEX}|mqtt-subscription-*" \
     read="${MQTT_EXCHANGE_REGEX}|mqtt-subscription-*"
@@ -30,7 +30,7 @@ $cmd declare permission \
 # MQTT USER READ ONLY PERMISSIONS
 $cmd declare permission \
     vhost="${MQTT_VHOST}" \
-    user=${MQTT_RO_USER} \
+    user="${MQTT_RO_USER}" \
     configure="mqtt-subscription-*" \
     write="mqtt-subscription-*" \
     read="${MQTT_EXCHANGE_REGEX}|mqtt-subscription-*"
