@@ -161,7 +161,7 @@ services:
   rbmq-setup:
     profiles:
       - setup
-    image: rabbitmq:3.13.7-management-alpine
+    image: rabbitmq:4.4.0-management-alpine
     init: true
     environment:
       - RABBITMQ_USER=${RABBITMQ_USER}
@@ -183,8 +183,8 @@ services:
 
   rabbitmq:
     <<: *general
-    image: rabbitmq:3.13.7-management-alpine
-    hostname: elk.rabbitmq
+    image: rabbitmq:4.4.0-management-alpine
+    hostname: elk.rbmq
     expose:
       - 1883 # mqtt
       - 5672 # rbmq
@@ -196,7 +196,6 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER}
       - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASS}
-      - RABBITMQ_FEATURE_FLAGS=${RABBITMQ_FEATURE_FLAGS}
     volumes:
       - ./rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
       - ./rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
