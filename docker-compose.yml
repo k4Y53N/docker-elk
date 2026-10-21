@@ -222,7 +222,7 @@ services:
 
   nginx:
     <<: *general
-    image: nginx:alpine
+    image: nginx:1.31.7-alpine
     container_name: elk.nginx
     hostname: elk.nginx
     expose:
