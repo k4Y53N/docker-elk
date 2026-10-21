@@ -69,6 +69,8 @@ services:
 
   elasticsearch:
     <<: *general
+    container_name: elk.es
+    hostname: elk.es
     build:
       context: elasticsearch/
       args:
@@ -104,6 +106,8 @@ services:
 
   logstash:
     <<: *general
+    container_name: elk.logstash
+    hostname: elk.logstash
     build:
       context: logstash/
       args:
@@ -138,6 +142,8 @@ services:
 
   kibana:
     <<: *general
+    container_name: elk.kibana
+    hostname: elk.kibana
     build:
       context: kibana/
       args:
@@ -184,6 +190,7 @@ services:
   rabbitmq:
     <<: *general
     image: rabbitmq:4.4.0-management-alpine
+    container_name: elk.rbmq
     hostname: elk.rbmq
     expose:
       - 1883 # mqtt
@@ -216,6 +223,7 @@ services:
   nginx:
     <<: *general
     image: nginx:alpine
+    container_name: elk.nginx
     hostname: elk.nginx
     expose:
       - 80
