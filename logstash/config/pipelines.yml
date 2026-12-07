@@ -3,4 +3,3 @@
 
 - pipeline.id: track
   path.config: "/usr/share/logstash/pipeline/track.conf"
-  
