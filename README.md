@@ -1,6 +1,6 @@
 # Elastic stack (ELK) on Docker
 
-[![Elastic Stack version](https://img.shields.io/badge/Elastic%20Stack-8.19.3-00bfb3?style=flat&logo=elastic-stack)](https://www.elastic.co/blog/category/releases)
+[![Elastic Stack version](https://img.shields.io/badge/Elastic%20Stack-8.19.26-00bfb3?style=flat&logo=elastic-stack)](https://www.elastic.co/blog/category/releases)
 [![Build Status](https://github.com/deviantony/docker-elk/actions/workflows/ci.yml/badge.svg?branch=release-8.x)](https://github.com/deviantony/docker-elk/actions/workflows/ci.yml?query=branch%3Arelease-8.x)
 
 Run the version 8.x of the [Elastic stack][elk-stack] with Docker and Docker Compose.
@@ -46,13 +46,12 @@ docker compose up
 
 ## Philosophy
 
-We aim at providing the simplest possible entry into the Elastic stack for anybody who feels like experimenting with
-this powerful combo of technologies. This project's default configuration is purposely minimal and unopinionated. It
-does not rely on any external dependency, and uses as little custom automation as necessary to get things up and
-running.
+The main goal of docker-elk is to make the Elastic stack as easy as possible to get into. It is **not a blueprint for a
+production-ready deployment**, but rather a _template_ that promotes tweaking and exploration.
 
-Instead, we believe in good documentation so that you can use this repository as a template, tweak it, and make it _your
-own_. [sherifabdlnaby/elastdocker][elastdocker] is one example among others of project that builds upon this idea.
+The authors believe in good documentation over elaborate automation. The project's default configuration is purposely
+minimal and unopinionated. The initial setup does not rely on any external dependency, and uses as little scripting as
+necessary to get things up and running.
 
 ---
 
@@ -465,8 +464,6 @@ See the following Wiki pages:
 [license-settings]: https://www.elastic.co/guide/en/elasticsearch/reference/8.18/license-settings.html
 [license-mngmt]: https://www.elastic.co/guide/en/kibana/8.18/managing-licenses.html
 [license-apis]: https://www.elastic.co/guide/en/elasticsearch/reference/8.18/licensing-apis.html
-
-[elastdocker]: https://github.com/sherifabdlnaby/elastdocker
 
 [docker-install]: https://docs.docker.com/get-docker/
 [compose-install]: https://docs.docker.com/compose/install/
