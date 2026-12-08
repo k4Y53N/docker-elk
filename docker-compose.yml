@@ -23,6 +23,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up setup'.
   setup:
+    image: elk.setup:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
@@ -56,6 +57,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up kibana-genkeys'.
   kibana-genkeys:
+    image: elk.genkey:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
@@ -69,6 +71,7 @@ services:
 
   elasticsearch:
     <<: *general
+    image: elk.es:${ELASTIC_VERSION}
     container_name: elk.es
     hostname: elk.es
     build:
@@ -76,8 +79,8 @@ services:
       args:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     volumes:
-      - ./elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro,Z
       - elasticsearch-data:/usr/share/elasticsearch/data:Z
+      - ./elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro,Z
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
     expose:
@@ -106,6 +109,7 @@ services:
 
   logstash:
     <<: *general
+    image: elk.logstash:${ELASTIC_VERSION}
     container_name: elk.logstash
     hostname: elk.logstash
     build:
@@ -142,6 +146,7 @@ services:
 
   kibana:
     <<: *general
+    image: elk.kibana:${ELASTIC_VERSION}
     container_name: elk.kibana
     hostname: elk.kibana
     build:
@@ -204,9 +209,9 @@ services:
       - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER}
       - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASS}
     volumes:
+      - rabbitmq-data:/var/lib/rabbitmq:rw
       - ./rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
       - ./rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
-      - rabbitmq-data:/var/lib/rabbitmq:rw
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
     healthcheck:
