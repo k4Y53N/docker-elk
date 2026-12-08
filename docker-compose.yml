@@ -23,6 +23,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up setup'.
   setup:
+    image: elk.setup:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
@@ -56,6 +57,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up kibana-genkeys'.
   kibana-genkeys:
+    image: elk.genkey:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
@@ -69,6 +71,7 @@ services:
 
   elasticsearch:
     <<: *general
+    image: elk.es:${ELASTIC_VERSION}
     container_name: elk.es
     hostname: elk.es
     build:
@@ -106,6 +109,7 @@ services:
 
   logstash:
     <<: *general
+    image: elk.logstash:${ELASTIC_VERSION}
     container_name: elk.logstash
     hostname: elk.logstash
     build:
@@ -142,6 +146,7 @@ services:
 
   kibana:
     <<: *general
+    image: elk.kibana:${ELASTIC_VERSION}
     container_name: elk.kibana
     hostname: elk.kibana
     build:
