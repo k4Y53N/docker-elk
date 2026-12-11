@@ -23,7 +23,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up setup'.
   setup:
-    image: elk.setup:${ELASTIC_VERSION}
+    image: elk.es:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
@@ -57,7 +57,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up kibana-genkeys'.
   kibana-genkeys:
-    image: elk.genkey:${ELASTIC_VERSION}
+    image: elk.kibana:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
