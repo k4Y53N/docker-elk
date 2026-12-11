@@ -23,11 +23,11 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up setup'.
   setup:
-    image: elk.setup:${ELASTIC_VERSION}
+    image: elk.es:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
-      context: setup/
+      context: elasticsearch/
       args:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     init: true
@@ -48,6 +48,7 @@ services:
     depends_on:
       elasticsearch:
         condition: service_healthy
+    entrypoint: ["/entrypoint.sh"]
 
   # The 'kibana-genkeys' service runs a one-off command which generates and
   # prints encryption keys for Kibana.
@@ -57,7 +58,7 @@ services:
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up kibana-genkeys'.
   kibana-genkeys:
-    image: elk.genkey:${ELASTIC_VERSION}
+    image: elk.kibana:${ELASTIC_VERSION}
     profiles:
       - setup
     build:
