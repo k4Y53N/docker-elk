@@ -27,7 +27,7 @@ services:
     profiles:
       - setup
     build:
-      context: setup/
+      context: elasticsearch/
       args:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     init: true
@@ -48,6 +48,7 @@ services:
     depends_on:
       elasticsearch:
         condition: service_healthy
+    entrypoint: ["/entrypoint.sh"]
 
   # The 'kibana-genkeys' service runs a one-off command which generates and
   # prints encryption keys for Kibana.
